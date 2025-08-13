@@ -12,7 +12,7 @@ class Program
         using var connection = new SqliteConnection("Data Source=users.db");
         connection.Open();
 
-        // Створюємо таблицю, якщо її ще немає
+        
         var createTableCmd = connection.CreateCommand();
         createTableCmd.CommandText = @"
             CREATE TABLE IF NOT EXISTS Users (
@@ -99,7 +99,7 @@ class Program
         }
 
         stopwatch.Stop();
-        Console.WriteLine($"✅ Додано {count} користувачів за {stopwatch.ElapsedMilliseconds} мс.");
+        Console.WriteLine($" Додано {count} користувачів за {stopwatch.ElapsedMilliseconds} мс.");
     }
 
     static void EditUser(SqliteConnection connection)
@@ -111,7 +111,7 @@ class Program
             return;
         }
 
-        // Отримуємо поточного користувача
+        
         var selectCmd = connection.CreateCommand();
         selectCmd.CommandText = "SELECT Id, FullName, Email, Phone FROM Users WHERE Id = $id";
         selectCmd.Parameters.AddWithValue("$id", id);
@@ -150,7 +150,7 @@ class Program
         updateCmd.Parameters.AddWithValue("$id", id);
 
         int rows = updateCmd.ExecuteNonQuery();
-        Console.WriteLine(rows > 0 ? "✅ Користувача оновлено!" : "❌ Помилка оновлення.");
+        Console.WriteLine(rows > 0 ? " Користувача оновлено!" : " Помилка оновлення.");
     }
 
     static void DeleteUser(SqliteConnection connection)
@@ -167,7 +167,7 @@ class Program
         deleteCmd.Parameters.AddWithValue("$id", id);
 
         int rows = deleteCmd.ExecuteNonQuery();
-        Console.WriteLine(rows > 0 ? "✅ Користувача видалено!" : "❌ Користувача не знайдено.");
+        Console.WriteLine(rows > 0 ? " Користувача видалено!" : " Користувача не знайдено.");
     }
 }
 
@@ -177,3 +177,4 @@ public class User
     public string Email { get; set; }
     public string Phone { get; set; }
 }
+
